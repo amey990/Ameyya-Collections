@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Business Card</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- ZIP download for both images -->
+    <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+
+  <body>
+    <main class="wrap">
+      <div class="topRow">
+        <button
+          class="downloadBtn"
+          type="button"
+          data-zip="ameyaa-business-card"
+          data-files="assets/design1-front.png,assets/design1-back.png"
+        >
+          Download
+        </button>
+      </div>
+
+      <section class="images">
+        <img class="cardImg" src="assets/design1-front.png" alt="Business card front" />
+        <img class="cardImg" src="assets/design1-back.png" alt="Business card back" />
+      </section>
+    </main>
+  </body>
+</html>

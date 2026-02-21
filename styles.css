@@ -1,0 +1,90 @@
+:root{
+  --max: 1200px;
+  --gap: 22px;
+
+  /* Vibrant Royal Blue Background */
+  --bg1: #0b2cff;   /* vivid royal blue */
+  --bg2: #061a66;   /* deep navy */
+  --bg3: #0a0f2a;   /* near-black blue */
+
+  --btnBg: rgba(255,255,255,.12);
+  --btnBgHover: rgba(255,255,255,.18);
+  --btnBorder: rgba(255,255,255,.25);
+  --text: rgba(255,255,255,.95);
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+
+  /* Royal base: #0B1630 with vibrant glow patches */
+  background:
+    radial-gradient(900px 520px at 18% 12%, rgba(70, 120, 255, .30), transparent 60%),
+    radial-gradient(820px 520px at 82% 22%, rgba(0, 210, 255, .20), transparent 62%),
+    radial-gradient(900px 600px at 55% 88%, rgba(145, 65, 255, .18), transparent 68%),
+    radial-gradient(700px 420px at 40% 45%, rgba(255, 198, 0, .10), transparent 60%),
+    linear-gradient(180deg, #0F2146 0%, #0B1630 45%, #070F22 100%);
+}
+
+.wrap{
+  width: min(var(--max), calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 42px;
+}
+
+.topRow{
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+.downloadBtn{
+  cursor: pointer;
+  border: 1px solid var(--btnBorder);
+  background: var(--btnBg);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 650;
+  letter-spacing: .2px;
+  backdrop-filter: blur(10px);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+
+.downloadBtn:hover{
+  transform: translateY(-1px);
+  background: var(--btnBgHover);
+  border-color: rgba(255,255,255,.32);
+}
+
+.downloadBtn:disabled{
+  opacity: .7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.images{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* Only images — no card wrapper */
+.cardImg{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+
+/* Mobile */
+@media (max-width: 860px){
+  .topRow{ justify-content: center; }
+  .images{ grid-template-columns: 1fr; }
+}
